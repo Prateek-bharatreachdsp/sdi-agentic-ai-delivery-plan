@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+
+<title>Agentic AI for Avionics Software Engineering — Delivery Plan · Sakuraj Technologies</title>
+<style>
+:root{--navy:#0b2545;--sky:#13315c;--org:#e07a1f;--teal:#0f766e;--ink:#1f2937;--mut:#64748b;--line:#e2e8f0;--bg:#f6f8fb}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,Lato,"Segoe UI",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+nav{position:sticky;top:0;z-index:20;background:rgba(11,37,69,.96);backdrop-filter:blur(6px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:22px;height:58px}
+nav .brand{font-weight:800;letter-spacing:.3px}
+nav .brand span{color:var(--org)}
+nav .links{margin-left:auto;display:flex;gap:18px;font-size:14px}
+nav .links a{text-decoration:none;opacity:.85}
+nav .links a:hover{opacity:1;color:#ffd7b0}
+header{background:radial-gradient(1200px 500px at 85% -10%,#1d4e89 0,transparent 60%),linear-gradient(135deg,var(--navy),var(--sky));color:#fff;padding:70px 0 80px;position:relative;overflow:hidden}
+.heroviz{position:absolute;right:10px;top:-20px;opacity:.95}@media(max-width:1000px){.heroviz{display:none}}
+header .kick{font-size:12px;font-weight:800;letter-spacing:2px;color:#ffb877;text-transform:uppercase}
+header h1{font-size:clamp(34px,5vw,56px);line-height:1.05;margin:12px 0 16px}
+header p.lead{font-size:19px;max-width:640px;opacity:.92}
+.ref{font-size:13px;opacity:.75;margin-top:22px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:8px 14px;border-radius:999px;font-size:14px}
+.pill b{color:#ffd7b0}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,#000,transparent)}
+section{padding:64px 0}
+section.alt{background:#fff}
+.kicker{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--org);text-transform:uppercase}
+h2{font-size:30px;margin:6px 0 10px;color:var(--navy)}
+.sub{color:#475569;max-width:780px;font-size:16.5px;margin-bottom:28px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.card h3{margin:0 0 6px;font-size:17px;color:var(--navy)}
+.card p{margin:0;color:#475569;font-size:14.5px}
+.num{font-size:34px;font-weight:800;color:var(--navy)}
+.ico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;margin-bottom:12px;font-weight:800;color:#fff}
+/* day explorer */
+.days{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.daybtn{border:1px solid var(--line);background:#fff;border-radius:12px;padding:10px 16px;cursor:pointer;font:inherit;font-size:14px;text-align:left;min-width:120px;transition:.15s}
+.daybtn small{display:block;color:var(--mut);font-size:12px}
+.daybtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.daybtn.on small{color:#cbd5e1}
+.daypanel{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.hours{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 4px;background:#e5e7eb}
+.hours i{display:block}
+.legend{font-size:12.5px;color:var(--mut)}
+.legend b{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 4px 0 10px;vertical-align:-1px}
+ul.clean{margin:8px 0 0;padding-left:18px}
+ul.clean li{margin:4px 0;font-size:14.5px}
+.chip{display:inline-block;font-size:12px;padding:3px 9px;border-radius:999px;background:#eef2ff;color:#3730a3;margin:3px 4px 0 0}
+.build{border-left:4px solid var(--org);background:#fff7ed;padding:12px 14px;border-radius:8px;margin-top:12px;font-size:14.5px}
+/* terminal */
+.term{background:#0b1220;color:#d1e7ff;border-radius:14px;overflow:hidden;font-family:"JetBrains Mono",Consolas,Menlo,monospace;font-size:13px;box-shadow:0 10px 30px rgba(2,6,23,.25)}
+.term .bar{background:#111a2e;padding:9px 12px;display:flex;align-items:center;gap:6px}
+.term .bar i{width:11px;height:11px;border-radius:50%;display:inline-block}
+.term .bar span{margin-left:10px;color:#93a4c3;font-size:12px}
+.term pre{margin:0;padding:14px 16px;height:300px;overflow:auto;white-space:pre-wrap}
+.ok{color:#5eead4}.warn{color:#fbbf24}.err{color:#f87171}.dim{color:#7a8aa8}.hl{color:#ffb877}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer;background:var(--org);color:#fff}
+.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--line)}
+/* architecture */
+.arch{display:grid;grid-template-columns:1.35fr 1fr;gap:18px;align-items:start}
+svg .node{cursor:pointer;transition:.15s}
+svg .node:hover rect{filter:brightness(.96)}
+svg .node.sel rect{stroke:var(--org);stroke-width:3}
+.info h3{margin-top:0}
+/* timeline */
+.tl{position:relative;margin-top:10px}
+.tl:before{content:"";position:absolute;left:0;right:0;top:22px;height:4px;background:linear-gradient(90deg,var(--sky),var(--org));border-radius:2px}
+.tlrow{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative}
+.tlitem{padding-top:44px;position:relative}
+.tlitem:before{content:"";position:absolute;top:13px;left:0;width:22px;height:22px;border-radius:50%;background:#fff;border:4px solid var(--org)}
+.tlitem b{display:block;color:var(--navy)}
+.tlitem p{margin:4px 0 0;font-size:14px;color:#475569}
+/* credits */
+.credit{border-radius:16px;padding:22px;color:#fff;position:relative;overflow:hidden}
+.credit .amt{font-size:32px;font-weight:800}
+.credit .who{opacity:.9;font-weight:700}
+.credit p{opacity:.9;font-size:14px;margin:10px 0 0}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:18px;font-size:14px}
+.flow .st{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.flow .ar{color:var(--org);font-weight:800}
+.gate{background:#0f766e;color:#fff;border-radius:10px;padding:10px 14px;font-weight:700}
+/* compliance */
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+th{background:#dbe7f5;color:var(--navy);text-align:left;padding:12px 14px;font-size:14px}
+td{padding:11px 14px;border-top:1px solid var(--line);font-size:14.5px;vertical-align:top}
+.tag{display:inline-block;background:#dcfce7;color:#166534;font-weight:800;font-size:12px;padding:3px 10px;border-radius:999px}
+.grade{display:flex;height:34px;border-radius:9px;overflow:hidden;margin-top:12px;font-size:13px;font-weight:700;color:#fff}
+.grade div{display:grid;place-items:center}
+footer{background:var(--navy);color:#cbd5e1;padding:34px 0;font-size:14px}
+footer b{color:#fff}
+.note{font-size:12.5px;color:var(--mut);margin-top:10px}
+@media(max-width:860px){.daypanel,.arch{grid-template-columns:1fr}.tlrow{grid-template-columns:1fr 1fr}nav .links{display:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><div class="brand">Sakuraj <span>Technologies</span></div>
+<div class="links"><a href="#promise">Promise</a><a href="#days">6 days</a><a href="#lab">Lab studio</a><a href="#sandbox">Sandboxes</a><a href="#prep">Preparation</a><a href="#credits">Infrastructure</a><a href="#compliance">Compliance</a></div></div></nav>
+
+<header><div class="grid-bg"></div><div class="wrap" style="position:relative"><svg class="heroviz" viewBox="0 0 340 340" width="340" height="340"><circle cx="170" cy="170" r="120" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="2" stroke-dasharray="4 8"/>
+<circle r="7" fill="#e07a1f"><animateMotion dur="5s" repeatCount="indefinite" path="M170,50 a120,120 0 1,1 -0.1,0"/></circle>
+<circle cx="170" cy="170" r="52" fill="rgba(255,255,255,.08)" stroke="rgba(255,255,255,.3)"/><text x="170" y="166" text-anchor="middle" font-size="12" font-weight="800" fill="#ffd7b0">Local LLM</text><text x="170" y="183" text-anchor="middle" font-size="10" fill="#cbd5e1">offline · 24 GB GPU</text><g><circle cx="170" cy="50" r="30" fill="#0b2545" stroke="#ffb877" stroke-width="2"><animate attributeName="stroke-width" values="2;5;2" dur="5s" begin="0s" repeatCount="indefinite"/></circle><text x="170" y="54" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Retrieve</text></g><g><circle cx="284" cy="133" r="30" fill="#0b2545" stroke="#ffb877" stroke-width="2"><animate attributeName="stroke-width" values="2;5;2" dur="5s" begin="1s" repeatCount="indefinite"/></circle><text x="284" y="137" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Plan</text></g><g><circle cx="241" cy="267" r="30" fill="#0b2545" stroke="#ffb877" stroke-width="2"><animate attributeName="stroke-width" values="2;5;2" dur="5s" begin="2s" repeatCount="indefinite"/></circle><text x="241" y="271" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Act</text></g><g><circle cx="99" cy="267" r="30" fill="#0b2545" stroke="#ffb877" stroke-width="2"><animate attributeName="stroke-width" values="2;5;2" dur="5s" begin="3s" repeatCount="indefinite"/></circle><text x="99" y="271" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Check</text></g><g><circle cx="56" cy="133" r="30" fill="#0b2545" stroke="#ffb877" stroke-width="2"><animate attributeName="stroke-width" values="2;5;2" dur="5s" begin="4s" repeatCount="indefinite"/></circle><text x="56" y="137" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">Engineer review</text></g></svg>
+<div class="kick">Delivery plan · Software Development Institute, Indian Air Force</div>
+<h1>Lower price. Same course.<br>No compromise on quality.</h1>
+<p class="lead">How we will deliver <b>“Agentic AI for Avionics Software Engineering”</b> at SDI, Bangalore — every topic, every hour and every hands-on lab of Annexure A, exactly as offered in our technical bid.</p>
+<div class="pills"><span class="pill"><b>42</b> contact hours</span><span class="pill"><b>27</b> hours hands-on</span><span class="pill"><b>5</b> participants</span><span class="pill"><b>5</b> private offline AI sandboxes</span><span class="pill"><b>0</b> cloud calls at SDI</span><span class="pill"><b>12</b> months support</span></div>
+<div class="ref">GeM Bid GEM/2026/B/8030879 · Reverse Auction GEM/2026/R/767276 · Offer ₹79,500 inclusive of GST</div>
+</div></header>
+
+<section id="promise"><div class="wrap">
+<div class="kicker">The promise</div><h2>Why the course stays whole at this price</h2>
+<p class="sub">The reverse auction changed our price, not our plan. Three things make the offer sustainable without cutting anything SDI asked for.</p>
+<div class="cards">
+<div class="card"><div class="ico" style="background:var(--navy)">1</div><h3>The course is already built</h3><p>Curriculum, slides, lab code, sample avionics datasets, capstone and assessment were developed for our technical bid and are our own product. They are reused, not re-built.</p></div>
+<div class="card"><div class="ico" style="background:var(--org)">2</div><h3>Compute is pre-funded</h3><p>GPU time to build, test and package the labs is paid from cloud and AI credits we already hold — not from the contract value.</p></div>
+<div class="card"><div class="ico" style="background:var(--teal)">3</div><h3>Lean, direct delivery</h3><p>Trainer and lab assistant are the two people named in our bid. No sub-contractor, and every tool is open-source with zero licence cost.</p></div>
+<div class="card"><div class="ico" style="background:#7c3aed">✓</div><h3>Nothing is cut</h3><p>Printed handbook and workbook, training kits, graded certificates, one-day demonstration and 12-month support — all retained. Payment only after successful completion.</p></div>
+</div></div></section>
+
+<section id="days" class="alt"><div class="wrap">
+<div class="kicker">Six days at SDI</div><h2>Click a day to see what is taught and built</h2>
+<p class="sub">Every day follows the same rhythm: concept → live build by the trainer → each participant builds in their own sandbox → automatic checkpoint → engineer reviews every AI output, as DO-178C expects.</p>
+<div class="days" id="daybtns"></div>
+<div class="daypanel">
+<div class="card" id="dayMain"></div>
+<div class="card" id="daySide"></div>
+</div></div></section>
+
+<section id="lab"><div class="wrap">
+<div class="kicker">Lab studio · all six modules</div><h2>See every lab run — step by step, fully offline</h2>
+<p class="sub">Pick a module and press <b>Play</b>. The workflow lights up stage by stage, the participant's terminal shows what the agent does, and the screen on the right shows what the participant sees. These are simulations of the labs each officer builds in their own sandbox.</p>
+<div class="mtabs" id="mtabs"></div>
+<div class="studio">
+ <div class="wfbox"><div class="wfhead"><span id="wfTitle"></span><span class="wfmeta" id="wfMeta"></span></div><svg id="wf" viewBox="0 0 1040 170" width="100%"></svg>
+  <div class="ctrl"><button class="btn" id="play">▶ Play</button><button class="btn ghost" id="step">Step ›</button><button class="btn ghost" id="rst">↺ Reset</button>
+  <label class="spd">Speed <input type="range" id="spd" min="0.5" max="2" step="0.25" value="1"></label><div class="prog"><i id="progBar"></i></div><span class="stepno" id="stepNo"></span></div></div>
+ <div class="panes">
+  <div class="term"><div class="bar"><i style="background:#f87171"></i><i style="background:#fbbf24"></i><i style="background:#34d399"></i><span id="tpath"></span></div><pre id="tout2"></pre></div>
+  <div class="mock"><div class="mockbar"><span class="dot"></span><span id="mockTitle"></span><span class="off">● offline</span></div><div class="mockbody" id="mock"></div></div>
+ </div>
+</div>
+<p class="note">All requirement IDs, fault codes, code and figures are illustrative course content. No SDI data is used in any lab.</p>
+</div></section>
+<style>
+.mtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.mtab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:13.5px;cursor:pointer}
+.mtab b{color:var(--org);margin-right:6px}
+.mtab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.studio{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:0 10px 30px rgba(15,23,42,.06)}
+.wfhead{display:flex;align-items:baseline;gap:12px;padding:2px 4px 6px}
+.wfhead span:first-child{font-weight:800;color:var(--navy);font-size:17px}
+.wfmeta{color:var(--mut);font-size:13px}
+.ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:6px 4px 12px}
+.spd{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.prog{flex:1;min-width:120px;height:6px;background:#eef2f7;border-radius:3px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sky),var(--org));transition:width .35s}
+.stepno{font-size:12.5px;color:var(--mut);min-width:70px;text-align:right}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.panes .term pre{height:340px}
+.mock{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:#fbfcfe}
+.mockbar{display:flex;align-items:center;gap:8px;padding:9px 12px;background:#eef3f9;border-bottom:1px solid var(--line);font-size:13px;font-weight:700;color:var(--navy)}
+.mockbar .dot{width:9px;height:9px;border-radius:50%;background:var(--org)}
+.mockbar .off{margin-left:auto;color:var(--teal);font-size:12px}
+.mockbody{padding:12px;height:340px;overflow:auto;font-size:13px}
+.mockbody table{border:0;border-radius:8px;font-size:12.5px}
+.mockbody th{padding:7px 8px;font-size:12px}.mockbody td{padding:6px 8px;font-size:12.5px}
+.fade{animation:fd .45s ease}@keyframes fd{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.bub{border-radius:12px;padding:9px 12px;margin:6px 0;max-width:92%}
+.bub.q{background:var(--navy);color:#fff;margin-left:auto}
+.bub.a{background:#fff;border:1px solid var(--line)}
+.cite{display:inline-block;background:#fff7ed;color:#9a3412;border:1px solid #fed7aa;border-radius:6px;padding:0 6px;font-size:11.5px;margin:0 2px;font-weight:700}
+.chunk{border:1px dashed #cbd5e1;border-radius:8px;padding:6px 9px;margin:5px 0;background:#fff;font-size:12px}
+.chunk b{color:var(--sky)}
+.score{float:right;font-weight:800;color:var(--teal)}
+.code{font-family:"JetBrains Mono",Consolas,monospace;font-size:12px;background:#0b1220;color:#d1e7ff;border-radius:8px;padding:8px 0;line-height:1.55}
+.code div{padding:0 10px;white-space:pre}
+.code .del{background:rgba(248,113,113,.18);color:#fecaca}
+.code .add{background:rgba(52,211,153,.16);color:#bbf7d0}
+.code .ln{color:#5b6b88;display:inline-block;width:22px}
+.kv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.kv div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.kv b{display:block;font-size:20px;color:var(--navy)}
+.cov{margin:7px 0}.cov span{font-size:12px}.cov .tr{height:10px;background:#e5e7eb;border-radius:5px;overflow:hidden;margin-top:3px}
+.cov .tr i{display:block;height:100%;transition:width 1s ease}
+.pill2{display:inline-block;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px}
+.pg2{background:#dcfce7;color:#166534}.pr2{background:#fee2e2;color:#991b1b}.pa2{background:#fef3c7;color:#92400e}.pb2{background:#dbeafe;color:#1e40af}
+.mx td{text-align:center}.mx td:first-child{text-align:left}
+.stage{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:9px;margin:5px 0;background:#fff}
+.stage .s{margin-left:auto}
+@media(max-width:860px){.panes{grid-template-columns:1fr}}
+</style>
+<script>
+(function(){
+const M=[
+{id:"m1",n:"Module 1",t:"Fault-code classifier",meta:"Day 1 · LangChain chain · local Llama 3.1 8B",path:"sandbox-p2 · ~/labs/day1-fault-classifier",mt:"Fault code triage — structured output",
+ nodes:["Fault log","Prompt template","Local LLM","Output parser","Engineer review"],
+ steps:[
+ {n:0,t:[["$ python classify.py --log samples/bit_faults.csv","hl"],["loaded 5 fault records (synthetic)","dim"]]},
+ {n:1,t:[["[chain] building prompt: classes = {SENSOR, POWER, COMMS, SOFTWARE}","dim"],["[chain] few-shot examples: 4 · schema: {class, confidence, why}",""]]},
+ {n:2,t:[["[ollama] llama3.1:8b-instruct-q4 · temperature 0 · ctx 4096","dim"],["[ollama] 5 completions in 3.8 s on local GPU","ok"]]},
+ {n:3,t:[["[parser] 5/5 outputs valid against JSON schema","ok"],["[parser] 1 low-confidence result flagged (< 0.70)","warn"]]},
+ {n:4,t:[["[review] engineer accepts 4, re-labels 1 → decision logged","hl"],["[checkpoint] Lab 1.3 passed ✓","ok"]]}],
+ ui:s=>{const R=[["F-1021","ADC channel 3 out of range on BIT","SENSOR",.94],["F-2210","28 V bus undervoltage during start","POWER",.91],["F-3307","ARINC 429 label 203 parity error","COMMS",.88],["F-4102","Watchdog reset in partition P2","SOFTWARE",.82],["F-5001","Intermittent discrete input bounce","SENSOR",.64]];
+  return `<table><tr><th>Code</th><th>Description</th><th>Class</th><th>Conf.</th></tr>${R.map((r,i)=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${s>=3?`<span class="pill2 ${r[3]<.7?'pa2':'pb2'} fade">${s>=4&&i==4?'SENSOR → COMMS':r[2]}</span>`:'<span class="dim">…</span>'}</td><td>${s>=3?(r[3]*100|0)+'%':''}</td></tr>`).join('')}</table>
+  ${s>=3?`<div class="chunk fade"><b>Why (F-4102):</b> reset originates inside one ARINC 653 partition; no power or bus fault in the same window → software.</div>`:''}
+  ${s>=4?`<div class="chunk fade" style="border-color:#86efac"><b>Engineer decision:</b> F-5001 re-classified to COMMS after checking harness log. AI output is a draft; the engineer signs off.</div>`:''}`}},
+{id:"m2",n:"Module 2",t:"Standards assistant (RAG)",meta:"Day 2 · PyMuPDF · BGE embeddings · ChromaDB",path:"sandbox-p4 · ~/labs/day2-standards-rag",mt:"Standards assistant — answers with citations",
+ nodes:["PDF corpus","Chunk + embed","Vector index","Retrieve top-k","Cited answer"],
+ steps:[
+ {n:0,t:[["$ python ingest.py --docs corpus/","hl"],["parsed 3 documents · 412 pages (sample / licensed copies)","dim"]]},
+ {n:1,t:[["[chunk] section-aware chunking · 1,184 chunks · tables kept whole","dim"],["[embed] bge-small-en · 1,184 vectors in 41 s","ok"]]},
+ {n:2,t:[["[index] chromadb persisted → ./index (local disk)","ok"]]},
+ {n:3,t:[["$ ask \"What evidence shows structural coverage at Level A?\"","hl"],["[retrieve] top-4 · rerank · best score 0.83","dim"]]},
+ {n:4,t:[["[answer] 3 citations attached · grounded ✓","ok"],["$ ask \"What is the maintenance interval for unit X?\"","hl"],["[answer] REFUSED — no supporting passage above threshold","warn"],["[checkpoint] Lab 2.4 passed ✓","ok"]]}],
+ ui:s=>`${s>=3?`<div class="bub q fade">What evidence shows structural coverage at Level A?</div>`:'<div class="dim">Index the corpus, then ask a question…</div>'}
+ ${s>=3?`<div class="chunk fade"><span class="score">0.83</span><b>DO-178C §6.4.4.2</b> structural coverage analysis — coverage criteria by software level</div><div class="chunk fade"><span class="score">0.79</span><b>DO-178C Table A-7</b> verification of verification process results — objectives by level</div><div class="chunk fade"><span class="score">0.71</span><b>DO-248C FAQ</b> clarification on MC/DC</div>`:''}
+ ${s>=4?`<div class="bub a fade">At Level A, coverage analysis must show <b>statement, decision and MC/DC</b> coverage of the code, with independence <span class="cite">§6.4.4.2</span><span class="cite">Table A-7</span>. Gaps must be resolved or justified <span class="cite">DO-248C</span>.</div>
+ <div class="bub q fade">What is the maintenance interval for unit X?</div><div class="bub a fade" style="border-color:#fde68a;background:#fffbeb">I can't find this in the indexed documents, so I won't guess. Please add the unit's maintenance manual to the corpus.</div>`:''}`},
+{id:"m3",n:"Module 3",t:"Requirements agent",meta:"Day 3 · ReAct agent · JSON tools · Qwen2.5 7B",path:"sandbox-p1 · ~/labs/day3-req-agent",mt:"Requirement decomposition & traceability",
+ nodes:["System req.","Plan (ReAct)","Tool calls","Ambiguity check","Trace matrix"],
+ steps:[
+ {n:0,t:[["$ python req_agent.py --sys SYS-NAV-007","hl"],["SYS-NAV-007: provide attitude to display within 50 ms; flag invalid data","dim"]]},
+ {n:1,t:[["Thought: split timing, data validity and interface concerns","dim"],["Action: lookup_icd(\"attitude\")","hl"]]},
+ {n:2,t:[["Observation: ICD-A429 label 324/325, 50 Hz","dim"],["Action: draft_srs(n=4) → 4 software requirements",""],["Action: validate_schema() ✓","ok"]]},
+ {n:3,t:[["[check] SRS-NAV-104: \"invalid\" not defined → flagged for engineer","warn"],["[guard] loop stopped at 6/10 iterations","dim"]]},
+ {n:4,t:[["[trace] matrix written → trace/SYS-NAV-007.csv","ok"],["[checkpoint] Lab 3.5 passed ✓","ok"]]}],
+ ui:s=>{const Q=[["SRS-NAV-101","Read pitch/roll from labels 324/325 at 50 Hz"],["SRS-NAV-102","Publish attitude to display ≤ 50 ms after receipt"],["SRS-NAV-103","Hold last valid value for ≤ 2 frames"],["SRS-NAV-104","Set INVALID flag when data is invalid"]];
+ return `<div class="chunk"><b>SYS-NAV-007</b> Provide attitude to the display within 50 ms and flag invalid data.</div>
+ ${s>=2?Q.map((q,i)=>`<div class="stage fade"><b>${q[0]}</b> ${q[1]}<span class="s">${s>=3&&i==3?'<span class="pill2 pa2">ambiguous</span>':'<span class="pill2 pg2">ok</span>'}</span></div>`).join(''):''}
+ ${s>=4?`<table class="mx fade" style="margin-top:8px"><tr><th>SRS</th><th>Code unit</th><th>Test</th><th>Status</th></tr>${Q.map((q,i)=>`<tr><td>${q[0]}</td><td>nav_att.c</td><td>T-${210+i}</td><td>${i==3?'<span class="pill2 pa2">needs def.</span>':'<span class="pill2 pg2">linked</span>'}</td></tr>`).join('')}</table>`:''}`}},
+{id:"m4",n:"Module 4",t:"MISRA-C self-correction",meta:"Day 4 · GCC / Clang · MISRA rule set · Qwen2.5-Coder",path:"sandbox-p3 · ~/labs/day4-misra-agent",mt:"pitch_rate_limit.c — agent patch view",
+ nodes:["Requirement","Generate C","Compile","MISRA check","Repair loop"],
+ steps:[
+ {n:0,t:[["$ python agent.py --req REQ-FCS-042","hl"],["REQ-FCS-042: clamp commanded pitch rate to ±12 deg/s; flag saturation","dim"]]},
+ {n:1,t:[["[agent] generating pitch_rate_limit.c (qwen2.5-coder, local)",""]]},
+ {n:2,t:[["[build] gcc -std=c99 -Wall -Wextra -c pitch_rate_limit.c ✓","ok"]]},
+ {n:3,t:[["✗ Rule 10.4 operands of different essential type","err"],["✗ Rule 15.5 more than one exit point","err"],["! Rule 8.4 declaration not visible (advisory)","warn"]]},
+ {n:4,t:[["[agent] iteration 1/5 → patch proposed and applied",""],["[build] ✓   [check] 0 required findings open","ok"],["[agent] draft ready for engineer sign-off","hl"],["[checkpoint] Lab 4.2 passed ✓","ok"]]}],
+ ui:s=>{const before=[["/* REQ-FCS-042 */",""],["float32_t limit_rate(float32_t cmd, bool_t *sat) {",""],["  if (cmd > 12) { *sat = true; return 12; }","del"],["  if (cmd < -12) { *sat = true; return -12; }","del"],["  *sat = false; return cmd;","del"],["}",""]];
+ const after=[["/* REQ-FCS-042 */",""],["float32_t limit_rate(float32_t cmd, bool_t *sat) {",""],["  float32_t out = cmd;  *sat = false;","add"],["  if (cmd > 12.0F)  { out = 12.0F;  *sat = true; }","add"],["  else if (cmd < -12.0F) { out = -12.0F; *sat = true; }","add"],["  return out;","add"],["}",""]];
+ const L=s>=4?after:before.map(r=>[r[0],s>=3?r[1]:""]);
+ return s>=1?`<div class="kv"><div><b>${s>=4?0:s>=3?2:'–'}</b>required findings</div><div><b>${s>=4?1:0}</b>iterations</div><div><b>${s>=2?'✓':'–'}</b>compiles</div></div>
+ <div class="code fade">${L.map((r,i)=>`<div class="${r[1]}"><span class="ln">${i+1}</span>${r[0].replace(/</g,'&lt;')}</div>`).join('')}</div>
+ ${s>=4?'<div class="chunk fade" style="border-color:#86efac"><b>Engineer review:</b> single exit point, typed literals, prototype in header. Approved for unit test.</div>':''}`:'<div class="dim">Waiting for generation…</div>'}},
+{id:"m5",n:"Module 5",t:"Test & coverage agent",meta:"Day 5 · Unity · CMock · gcov",path:"sandbox-p5 · ~/labs/day5-vv-agent",mt:"Verification report — coverage",
+ nodes:["Requirements","Generate tests","Mock & build","Run Unity","Coverage report"],
+ steps:[
+ {n:0,t:[["$ python vv_agent.py --unit pitch_rate_limit.c --req REQ-FCS-042","hl"]]},
+ {n:1,t:[["[agent] 7 tests: nominal, boundary ±12.0, ±12.0001, NaN guard, zero","dim"]]},
+ {n:2,t:[["[cmock] mocking flight_mode_get()","dim"],["[build] gcc --coverage ✓","ok"]]},
+ {n:3,t:[["test_nominal ............ PASS","ok"],["test_boundary_pos ....... PASS","ok"],["test_just_above_pos .... PASS","ok"],["test_nan_input .......... FAIL (no guard)","err"],["6 PASS · 1 FAIL","warn"]]},
+ {n:4,t:[["[gcov] statement 100% · decision 100% · MC/DC 87.5%","dim"],["[agent] 1 MC/DC pair missing → test proposed","hl"],["[report] verification_report.pdf written","ok"],["[checkpoint] Lab 5.4 passed ✓","ok"]]}],
+ ui:s=>{const T=["nominal","boundary_pos","boundary_neg","just_above_pos","just_below_neg","zero","nan_input"];
+ const cov=[["Statement",100,"#0f766e"],["Decision",100,"#13315c"],["MC/DC",87.5,"#e07a1f"]];
+ return `${s>=1?`<table class="fade"><tr><th>Test</th><th>Traces to</th><th>Result</th></tr>${T.map(t=>`<tr><td>test_${t}</td><td>REQ-FCS-042</td><td>${s>=3?(t=='nan_input'?'<span class="pill2 pr2">FAIL</span>':'<span class="pill2 pg2">PASS</span>'):'<span class="dim">queued</span>'}</td></tr>`).join('')}</table>`:'<div class="dim">Waiting for test generation…</div>'}
+ ${s>=4?cov.map(c=>`<div class="cov fade"><span><b>${c[0]}</b> ${c[1]}%</span><div class="tr"><i style="width:${c[1]}%;background:${c[2]}"></i></div></div>`).join('')+'<div class="chunk fade"><b>Finding:</b> NaN input not handled → raised to engineer as a requirement gap, not silently "fixed".</div>':''}`}},
+{id:"m6",n:"Capstone",t:"End-to-end pipeline",meta:"Day 6 · every module joined · graded",path:"sandbox-p1 · ~/capstone",mt:"Capstone pipeline — run dashboard",
+ nodes:["Retrieve rules","Decompose req.","Generate C","MISRA repair","Test + report"],
+ steps:[
+ {n:0,t:[["$ make pipeline REQ=SYS-FCS-012","hl"],["[1/5] retrieve: 5 rule passages (local index)","ok"]]},
+ {n:1,t:[["[2/5] decompose: 3 software requirements, 0 ambiguous","ok"]]},
+ {n:2,t:[["[3/5] generate: fcs_mode.c (142 lines)","ok"]]},
+ {n:3,t:[["[4/5] misra: loop stalled — 9 iterations, no progress","err"],["[diagnose] tool returns findings without rule IDs → parser fix","hl"],["[4/5] misra: 0 required findings after fix","ok"]]},
+ {n:4,t:[["[5/5] tests 11/11 PASS · MC/DC 100%","ok"],["[report] trace + verification pack generated","ok"],["[grade] capstone 36/40","hl"]]}],
+ ui:s=>{const S=["Retrieve rules","Decompose requirement","Generate C","MISRA repair","Test & report"];
+ return S.map((x,i)=>`<div class="stage"><b>${i+1}</b> ${x}<span class="s">${s>i||(s==4&&i==4)?(i==3&&s==3?'<span class="pill2 pa2">diagnosing</span>':'<span class="pill2 pg2">done</span>'):s==i?'<span class="pill2 pb2">running</span>':'<span class="dim">waiting</span>'}</span></div>`).join('')
+ +(s>=3?`<div class="chunk fade"><b>Broken-agent exercise:</b> the analyser tool's output was not parseable, so the loop could never converge. Participant found it from the agent trace and fixed the parser.</div>`:'')
+ +(s>=4?`<div class="kv fade"><div><b>30%</b>labs</div><div><b>40%</b>capstone</div><div><b>30%</b>exam</div></div><div class="chunk fade" style="border-color:#86efac"><b>Outcome:</b> each officer leaves with a working pipeline in their own repository — and the skills to keep it honest.</div>`:'')}}
+];
+const wf=document.getElementById('wf'),out=document.getElementById('tout2'),mock=document.getElementById('mock');
+let cur=0,st=-1,tm=null;
+function drawWF(){const m=M[cur],n=m.nodes.length,W=1040,bw=150,gap=(W-40-bw*n)/(n-1);let h=`<defs><linearGradient id="gA" x1="0" x2="1"><stop offset="0" stop-color="#13315c"/><stop offset="1" stop-color="#e07a1f"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>`;
+ for(let i=0;i<n;i++){const x=20+i*(bw+gap);if(i<n-1){const x1=x+bw,x2=x+bw+gap,act=st>i;h+=`<line x1="${x1}" y1="85" x2="${x2-4}" y2="85" stroke="${act?'#e07a1f':'#cbd5e1'}" stroke-width="3" ${act?'':'stroke-dasharray="6 6"'}/><path d="M${x2-10},79 L${x2-2},85 L${x2-10},91" fill="none" stroke="${act?'#e07a1f':'#cbd5e1'}" stroke-width="3"/>`;
+  if(st==i+1)h+=`<circle r="6" fill="#e07a1f"><animate attributeName="cx" from="${x1}" to="${x2}" dur=".6s" fill="freeze"/><animate attributeName="cy" from="85" to="85" dur=".6s" fill="freeze"/></circle>`;}
+  const fin=(st==n-1&&!busy),done=st>i||(fin&&i==n-1),on=st==i&&!fin,fill=on?'#0b2545':done?'#ecfdf5':'#fff',stroke=on?'#e07a1f':done?'#0f766e':'#cbd5e1',tc=on?'#fff':'#0b2545';
+  h+=`<g ${on?'filter="url(#glow)"':''}><rect x="${x}" y="45" width="${bw}" height="80" rx="14" fill="${fill}" stroke="${stroke}" stroke-width="${on?3:1.6}"/>
+  <circle cx="${x+22}" cy="66" r="11" fill="${done?'#0f766e':on?'#e07a1f':'#e2e8f0'}"/><text x="${x+22}" y="70" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${done?'✓':i+1}</text>
+  <text x="${x+bw/2}" y="${100}" text-anchor="middle" font-size="14" font-weight="800" fill="${tc}">${m.nodes[i]}</text>
+  <text x="${x+bw/2}" y="${117}" text-anchor="middle" font-size="10.5" fill="${on?'#cbd5e1':'#64748b'}">${done?'complete':on?'running…':'pending'}</text></g>`;}
+ h+=`<text x="20" y="22" font-size="12" font-weight="700" fill="#64748b">AGENTIC WORKFLOW · runs on the local GPU · no network</text>`;
+ wf.innerHTML=h;}
+function render(){const m=M[cur];document.getElementById('wfTitle').textContent=`${m.n} · ${m.t}`;document.getElementById('wfMeta').textContent=m.meta;
+ document.getElementById('tpath').textContent=m.path;document.getElementById('mockTitle').textContent=m.mt;
+ drawWF();mock.innerHTML=m.ui(st);document.getElementById('progBar').style.width=((st+1)/m.steps.length*100)+'%';
+ document.getElementById('stepNo').textContent=st<0?'ready':`step ${st+1} / ${m.steps.length}`;}
+function addLines(lines,done){let k=0;const sp=+document.getElementById('spd').value;(function nx(){if(k>=lines.length){done&&done();return}const [s,c]=lines[k++];out.innerHTML+=`<span class="${c}">${s.replace(/</g,'&lt;')}</span>\n`;out.scrollTop=out.scrollHeight;setTimeout(nx,260/sp)})();}
+let busy=false;
+function stepOnce(cb){const m=M[cur];if(busy||st>=m.steps.length-1){cb&&cb(false);return}busy=true;st++;render();addLines(m.steps[st].t,()=>{busy=false;drawWF();cb&&cb(true)});}
+function play(){clearTimeout(tm);const go=()=>stepOnce(ok=>{if(ok)tm=setTimeout(go,900/ +document.getElementById('spd').value)});go();}
+function reset(){clearTimeout(tm);busy=false;st=-1;out.innerHTML=`<span class="dim">$ cd ${M[cur].path.split('· ')[1]}\n$ # press Play to run the lab, or Step to go one stage at a time</span>\n`;render();}
+const tabs=document.getElementById('mtabs');M.forEach((m,i)=>{const b=document.createElement('button');b.className='mtab';b.innerHTML=`<b>${m.n}</b>${m.t}`;b.onclick=()=>{cur=i;[...tabs.children].forEach((x,j)=>x.classList.toggle('on',j==i));reset();};tabs.appendChild(b)});
+tabs.children[0].classList.add('on');
+document.getElementById('play').onclick=play;document.getElementById('step').onclick=()=>{clearTimeout(tm);stepOnce()};document.getElementById('rst').onclick=reset;
+reset();
+})();
+</script>
+
+<section id="sandbox" class="alt"><div class="wrap">
+<div class="kicker">Hands-on by design</div><h2>One GPU machine, five private sandboxes</h2>
+<p class="sub">The course runs on the Institute's own GPU machine (RTX 3090 / 4090, 24 GB) or central GPU server, with no internet connection. Click any block to see what it does.</p>
+<div class="arch">
+<svg viewBox="0 0 640 430" width="100%" id="archSvg"></svg>
+<div class="card info" id="archInfo"></div>
+</div></div></section>
+
+<section id="prep"><div class="wrap">
+<div class="kicker">Preparation</div><h2>Rehearsed before we arrive — never improvised</h2>
+<p class="sub">Two weeks of preparation at our cost, so that Day 1 starts on a tested environment.</p>
+<div class="tl"><div class="tlrow">
+<div class="tlitem"><b>T–14 days</b><p>Freeze model versions; generate and review synthetic lab data; print handbooks and workbooks.</p></div>
+<div class="tlitem"><b>T–10 days</b><p>Build the offline bundle on cloud GPUs; quantise and benchmark models on a 24 GB profile.</p></div>
+<div class="tlitem"><b>T–7 days</b><p>Independent clean build on a second cloud; 5-sandbox load test on one GPU; fallback rehearsal.</p></div>
+<div class="tlitem"><b>T–3 days</b><p>Full rehearsal of all six days; checksums sealed; installation note shared with SDI IT.</p></div>
+<div class="tlitem"><b>Day 0 at SDI</b><p>Copy from SSD, verify checksums, create sandboxes, smoke-test every lab with SDI IT watching.</p></div>
+</div></div>
+<div class="cards" style="margin-top:34px">
+<div class="card"><h3>If something fails</h3><p>A second SSD copy is on hand; a CPU mode with smaller models keeps every lab runnable; any sandbox resets to its last checkpoint in under a minute.</p></div>
+<div class="card"><h3>Data stays inside SDI</h3><p>No internet is needed or requested. Labs use only synthetic and public sample data. Model versions are hash-verified, so what we test is exactly what runs at SDI.</p></div>
+<div class="card"><h3>What SDI keeps</h3><p>Participants' lab repositories, the capstone pipeline and the offline bundle stay with SDI for continued practice.</p></div>
+</div></div></section>
+
+<section id="credits" class="alt"><div class="wrap">
+<div class="kicker">Infrastructure we bring</div><h2>Credits that fund the preparation, not the bill</h2>
+<p class="sub">Cloud is used only by us, only before delivery, and only with public or synthetic data. At SDI, everything runs offline.</p>
+<div class="cards">
+<div class="credit" style="background:linear-gradient(135deg,#1a73e8,#0b4fb3)"><div class="who">Google Cloud</div><div class="amt">US$ 25,000</div><p>GPU instances to quantise and benchmark models, pre-compute embeddings, run every lab three times and build the offline bundle.</p></div>
+<div class="credit" style="background:linear-gradient(135deg,#ff9900,#c46b00)"><div class="who">Amazon Web Services</div><div class="amt">US$ 10,000</div><p>Second, independent clean build of the bundle; 5-sandbox load test; fallback-mode rehearsal.</p></div>
+<div class="credit" style="background:linear-gradient(135deg,#0f766e,#0b4f4a)"><div class="who">Sarvam AI · startup partner</div><div class="amt">₹1,50,000</div><p>Generating and reviewing synthetic lab content, and a pre-recorded demonstration of an Indian sovereign LLM in Module 1.</p></div>
+</div>
+<div class="flow"><span class="st">Cloud GPUs (ours, public / synthetic data)</span><span class="ar">→</span><span class="st">Tested, checksummed offline bundle</span><span class="ar">→</span><span class="gate">Air gap</span><span class="ar">→</span><span class="st">SDI GPU machine · 5 sandboxes</span></div>
+<h3 style="margin-top:34px;color:var(--navy)">Open-weight models packaged for a single 24 GB GPU</h3>
+<table><tr><th>Role in the course</th><th>Model (quantised, run via Ollama / LM Studio)</th><th>Used in</th></tr>
+<tr><td>Reasoning and agents</td><td>Llama 3.1 8B Instruct · Qwen2.5 7B Instruct</td><td>Modules 1, 3, 6</td></tr>
+<tr><td>Embedded C generation and repair</td><td>Qwen2.5-Coder 7B / 14B</td><td>Modules 4, 5, 6</td></tr>
+<tr><td>Embeddings for retrieval</td><td>BGE / Sentence Transformers</td><td>Module 2</td></tr>
+<tr><td>CPU fallback</td><td>3–4B class models (e.g. Llama 3.2 3B)</td><td>Any module, if the GPU is unavailable</td></tr></table>
+</div></section>
+
+<section id="compliance"><div class="wrap">
+<div class="kicker">Compliance</div><h2>Every requirement still met</h2>
+<p class="sub">Annexure B of the RFP, item by item, after the reverse auction.</p>
+<table id="ctab"><tr><th style="width:40%">Annexure B requirement</th><th>Our position</th><th style="width:120px">Status</th></tr></table>
+<div class="cards" style="margin-top:22px">
+<div class="card"><h3>Assessment and certificate</h3><p>Lab checkpoints 30% · capstone 40% · final assessment 30%. Grades A / B / C on numbered certificates.</p>
+<div class="grade"><div style="width:30%;background:var(--sky)">Labs 30%</div><div style="width:40%;background:var(--org)">Capstone 40%</div><div style="width:30%;background:var(--teal)">Exam 30%</div></div></div>
+<div class="card"><h3>Two people in the room</h3><p><b>Prateek Sharma</b>, trainer, leads every session. <b>Archit Kaushik</b>, lab assistant, supports every lab so no participant waits on a broken environment. Names fixed as in the bid.</p></div>
+<div class="card"><h3>After the course</h3><p>12 months of e-mail and phone support, and updated offline lab packs on request, at no extra cost.</p></div>
+</div></div></section>
+
+<footer><div class="wrap"><b>Sakuraj Technologies Private Limited</b> · Jaipur, Rajasthan · DPIIT-recognised startup · ISO 27001<br>
+Prepared for the Software Development Institute, Indian Air Force, in support of our offer against GeM Bid GEM/2026/B/8030879. Screens and terminal output are illustrative of course content.</div></footer>
+
+<script>
+const DAYS=[
+{d:"Day 1",t:"AI fundamentals & safety-critical AI",th:3,lb:4,ex:0,stack:["Python","VS Code","LangChain","Ollama","LM Studio"],
+ topics:["Where ML, deep learning and LLMs sit; what a model can and cannot guarantee","LLM basics: tokens, context, sampling, quantisation, model sizes for a 24 GB GPU","Limits of AI in safety-critical systems; hallucination and non-determinism","DO-178C levels (DAL A–E) and where AI tools fit in the life cycle","Local AI set-up with Ollama / LM Studio; LangChain chains and structured output"],
+ build:"A reasoning chain that classifies sample avionics fault codes and justifies each class."},
+{d:"Day 2",t:"RAG for aviation standards",th:2.5,lb:4.5,ex:0,stack:["LangChain","ChromaDB","FAISS","PyMuPDF","Sentence Transformers"],
+ topics:["Why grounding answers in documents reduces hallucination","Embeddings and vector databases on local disk","Chunking for standards, tables and manuals","PDF parsing, metadata, re-ranking and top-k selection","Indexing DO-178C, ARINC 653 and manuals inside the Institute's network"],
+ build:"A standards assistant that answers with section citations — and refuses when the source is silent."},
+{d:"Day 3",t:"Tool calling & requirements engineering",th:2.5,lb:4.5,ex:0,stack:["LangChain Agents","Ollama","JSON tools"],
+ topics:["Agentic AI and the ReAct pattern; loop guards and stopping conditions","Function / tool calling with validated JSON schemas","Planning, task decomposition and reflection","Turning system requirements into software requirements with ambiguity flags","Requirements traceability"],
+ build:"A requirements agent that decomposes sample system requirements and produces a traceability matrix."},
+{d:"Day 4",t:"Agentic code generation & MISRA-C",th:2.5,lb:4.5,ex:0,stack:["GCC / Clang","Static analyser","LangChain","Ollama"],
+ topics:["Prompting for embedded C: fixed-width types, no dynamic memory, requirement tags","AI-assisted code generation with the requirement in context","MISRA-C rule categories, deviations and checking","Static analysis with compiler warnings and a MISRA rule set","Self-correction loops within an iteration limit"],
+ build:"A self-correcting agent that drives sample C modules to zero open required MISRA findings. (See the live lab below.)"},
+{d:"Day 5",t:"Automated verification & validation",th:2.5,lb:4.5,ex:0,stack:["Unity","CMock","gcov","LangChain"],
+ topics:["Verification principles and the V-model","Statement, decision and MC/DC coverage; measuring with gcov","Unit testing with Unity; mocking with CMock","AI-generated requirement-based, boundary and robustness tests"],
+ build:"An agent that writes tests, runs them, measures coverage and writes a verification report."},
+{d:"Day 6",t:"Capstone + assessment",th:0,lb:5,ex:2,stack:["Full pipeline","ChromaDB","GCC","Git"],
+ topics:["End-to-end pipeline: requirement → retrieval → code → MISRA repair → tests → report","Each participant integrates their own modules from Days 2–5","Diagnose and repair a deliberately broken agent","Final assessment and grading"],
+ build:"Each participant's own end-to-end agentic pipeline, graded — the basis of the A / B / C certificate."}];
+const bt=document.getElementById('daybtns');
+function showDay(i){const x=DAYS[i];[...bt.children].forEach((b,j)=>b.classList.toggle('on',j===i));
+ const tot=x.th+x.lb+x.ex;
+ document.getElementById('dayMain').innerHTML=`<div class="kicker">${x.d} · ${tot} hours</div><h3 style="font-size:21px;margin:4px 0 8px">${x.t}</h3>
+ <div class="hours"><i style="width:${x.th/7*100}%;background:#13315c"></i><i style="width:${x.lb/7*100}%;background:#e07a1f"></i><i style="width:${x.ex/7*100}%;background:#0f766e"></i></div>
+ <div class="legend"><b style="background:#13315c;margin-left:0"></b>Theory ${x.th} h<b style="background:#e07a1f"></b>Hands-on lab ${x.lb} h${x.ex?`<b style="background:#0f766e"></b>Assessment ${x.ex} h`:''}</div>
+ <ul class="clean">${x.topics.map(t=>`<li>${t}</li>`).join('')}</ul>`;
+ document.getElementById('daySide').innerHTML=`<h3>Each participant builds</h3><div class="build">${x.build}</div>
+ <h3 style="margin-top:18px">Tools used</h3>${x.stack.map(s=>`<span class="chip">${s}</span>`).join('')}
+ <h3 style="margin-top:18px">Whole course</h3><div class="hours"><i style="width:${13/42*100}%;background:#13315c"></i><i style="width:${27/42*100}%;background:#e07a1f"></i><i style="width:${2/42*100}%;background:#0f766e"></i></div><div class="legend"><b style="background:#13315c;margin-left:0"></b>13 h theory<b style="background:#e07a1f"></b>27 h lab<b style="background:#0f766e"></b>2 h exam</div>`;}
+DAYS.forEach((x,i)=>{const b=document.createElement('button');b.className='daybtn';b.innerHTML=`${x.d}<small>${x.t}</small>`;b.onclick=()=>showDay(i);bt.appendChild(b)});showDay(0);
+
+// architecture
+const N={
+bundle:{x:20,y:30,w:180,h:64,t:"Offline bundle",s:"2 SSD copies · SHA-256",c:"#fff7ed",k:"#e07a1f",d:"Everything the course needs — models, Python packages, toolchains, datasets and lab code — on two SSDs, checksum-verified. Nothing is downloaded at SDI."},
+console:{x:20,y:130,w:180,h:64,t:"Instructor console",s:"progress · checkpoints · reset",c:"#eff6ff",k:"#13315c",d:"The trainer sees each participant's lab progress and checkpoint results, and can reset any sandbox to its last checkpoint in one command."},
+ollama:{x:240,y:60,w:180,h:56,t:"Ollama / LM Studio",s:"local model server",c:"#fff",k:"#13315c",d:"Serves the open-weight models to all five sandboxes from the single GPU. No API key, no internet, no external call."},
+models:{x:440,y:60,w:180,h:56,t:"Model store",s:"Llama · Qwen-Coder · BGE",c:"#fff",k:"#13315c",d:"Quantised open-weight models chosen to fit a 24 GB GPU: Llama 3.1 8B and Qwen2.5 7B for agents, Qwen2.5-Coder for C, BGE for embeddings."},
+tool:{x:240,y:130,w:180,h:56,t:"Lab toolchain",s:"GCC/Clang · Unity · CMock · gcov",c:"#fff",k:"#13315c",d:"The real embedded-C toolchain used in the code-generation and verification labs: compile, analyse, unit-test, measure coverage."},
+index:{x:440,y:130,w:180,h:56,t:"Standards index",s:"ChromaDB / FAISS (local)",c:"#fff",k:"#13315c",d:"Vector indexes for the retrieval labs. SDI can index its own licensed copies of standards inside its network; the sample index uses public material."},
+iso:{x:240,y:200,w:380,h:52,t:"Per-participant isolation",s:"separate users / containers · GPU memory quota",c:"#fff",k:"#13315c",d:"Each officer gets an isolated environment on the same machine, so one participant's experiment never disturbs another's."}};
+for(let i=0;i<5;i++)N['p'+i]={x:20+i*124,y:330,w:110,h:70,t:`Sandbox P${i+1}`,s:"workspace · repo · DB",c:"#f0fdf4",k:"#0f766e",d:`Participant ${i+1}'s private sandbox: Python environment, VS Code workspace, a Git repository with one folder per lab, their own vector store, sample avionics data and auto-marking checkpoint tests. It stays with SDI after the course.`};
+const svg=document.getElementById('archSvg');
+let h=`<defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#e07a1f"/></marker></defs>
+<rect x="4" y="4" width="632" height="420" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="6 5"/>
+<text x="18" y="22" font-size="11" font-weight="700" fill="#64748b">SDI NETWORK — AIR-GAPPED DURING THE COURSE</text>
+<rect x="228" y="30" width="404" height="236" rx="12" fill="#fff" stroke="#0b2545" stroke-width="1.6"/>
+<text x="430" y="50" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0b2545">SDI GPU machine (24 GB) or central GPU server</text>
+<line x1="200" y1="62" x2="236" y2="88" stroke="#e07a1f" stroke-width="2" marker-end="url(#ar)"/><line x1="200" y1="162" x2="236" y2="226" stroke="#e07a1f" stroke-width="2" marker-end="url(#ar)"/>`;
+for(let i=0;i<5;i++)h+=`<line x1="${75+i*124}" y1="268" x2="${75+i*124}" y2="326" stroke="#e07a1f" stroke-width="2" marker-end="url(#ar)"/>`;
+h+=`<text x="320" y="418" text-anchor="middle" font-size="10.5" fill="#64748b">Each participant reaches only their own sandbox; no external network route is configured.</text>`;
+for(const [k,n] of Object.entries(N))h+=`<g class="node" data-k="${k}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="9" fill="${n.c}" stroke="${n.k}" stroke-width="1.6"/><text x="${n.x+n.w/2}" y="${n.y+n.h/2-3}" text-anchor="middle" font-size="12.5" font-weight="800" fill="#0b2545">${n.t}</text><text x="${n.x+n.w/2}" y="${n.y+n.h/2+13}" text-anchor="middle" font-size="9.8" fill="#475569">${n.s}</text></g>`;
+svg.innerHTML=h;
+function sel(k){svg.querySelectorAll('.node').forEach(g=>g.classList.toggle('sel',g.dataset.k===k));const n=N[k];document.getElementById('archInfo').innerHTML=`<div class="kicker">Component</div><h3 style="font-size:20px;margin:4px 0 8px">${n.t}</h3><p style="color:#475569">${n.d}</p><p class="note">Click another block to explore.</p>`}
+svg.querySelectorAll('.node').forEach(g=>g.onclick=()=>sel(g.dataset.k));sel('p0');
+
+// compliance
+const C=[["Syllabus as per RFP, 42 hours","All 7 Annexure A topics, hour for hour"],["Instructor with 5+ years' experience; bio-data","Prateek Sharma — unchanged"],["Lab assistant for classroom activities","Archit Kaushik — present in every lab"],["No later change in instructor names","Names fixed as in our bid"],["Hard copy, soft copy and training kit","Printed handbook and workbook, encrypted USB, shoulder bag and stationery for each participant"],["Examination and graded certificate","Checkpoints, capstone and assessment; numbered A / B / C certificates"],["Trainer demonstration at SDI","On the day fixed by SDI"],["Training / demo licences","All tools open-source or free to use"],["Training at SDI premises only","In person at SDI, offline on the SDI GPU machine"],["Payment terms","100% after successful completion; no advance"]];
+const ct=document.getElementById('ctab');C.forEach(([a,b])=>ct.insertAdjacentHTML('beforeend',`<tr><td>${a}</td><td>${b}</td><td><span class="tag">Complied</span></td></tr>`));
+</script>
+</body>
+</html>
